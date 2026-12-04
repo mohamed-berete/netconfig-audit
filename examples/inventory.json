@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "devices": [
+    {
+      "name": "core-sw-01",
+      "platform": "Cisco IOS XE (simulated)",
+      "management_protocols": ["ssh"],
+      "ntp_servers": ["ntp-a.example", "ntp-b.example"],
+      "syslog_targets": ["logs.example"],
+      "snmp_version": "v3",
+      "config_backup_enabled": true
+    },
+    {
+      "name": "branch-fw-01",
+      "platform": "FortiGate (simulated)",
+      "management_protocols": ["ssh"],
+      "ntp_servers": ["ntp-a.example"],
+      "syslog_targets": [],
+      "snmp_version": "disabled",
+      "config_backup_enabled": true
+    },
+    {
+      "name": "access-sw-02",
+      "platform": "Cisco IOS XE (simulated)",
+      "management_protocols": ["ssh", "telnet"],
+      "ntp_servers": ["ntp-a.example", "ntp-b.example"],
+      "syslog_targets": ["logs.example"],
+      "snmp_version": "v2c",
+      "config_backup_enabled": false
+    }
+  ]
+}

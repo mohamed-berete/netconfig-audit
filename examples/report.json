@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "devices": 3,
+    "checks": 15,
+    "passed": 10,
+    "failed": 5,
+    "devices_with_findings": 2
+  },
+  "devices": [
+    {
+      "name": "core-sw-01",
+      "platform": "Cisco IOS XE (simulated)",
+      "checks": [
+        {
+          "id": "MGMT-01",
+          "title": "SSH is the only listed management protocol",
+          "status": "PASS"
+        },
+        {
+          "id": "TIME-01",
+          "title": "At least two distinct NTP servers are configured",
+          "status": "PASS"
+        },
+        {
+          "id": "LOG-01",
+          "title": "At least one remote syslog target is configured",
+          "status": "PASS"
+        },
+        {
+          "id": "SNMP-01",
+          "title": "SNMP is disabled or uses v3",
+          "status": "PASS"
+        },
+        {
+          "id": "BACKUP-01",
+          "title": "Configuration backups are enabled",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "branch-fw-01",
+      "platform": "FortiGate (simulated)",
+      "checks": [
+        {
+          "id": "MGMT-01",
+          "title": "SSH is the only listed management protocol",
+          "status": "PASS"
+        },
+        {
+          "id": "TIME-01",
+          "title": "At least two distinct NTP servers are configured",
+          "status": "FAIL"
+        },
+        {
+          "id": "LOG-01",
+          "title": "At least one remote syslog target is configured",
+          "status": "FAIL"
+        },
+        {
+          "id": "SNMP-01",
+          "title": "SNMP is disabled or uses v3",
+          "status": "PASS"
+        },
+        {
+          "id": "BACKUP-01",
+          "title": "Configuration backups are enabled",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "access-sw-02",
+      "platform": "Cisco IOS XE (simulated)",
+      "checks": [
+        {
+          "id": "MGMT-01",
+          "title": "SSH is the only listed management protocol",
+          "status": "FAIL"
+        },
+        {
+          "id": "TIME-01",
+          "title": "At least two distinct NTP servers are configured",
+          "status": "PASS"
+        },
+        {
+          "id": "LOG-01",
+          "title": "At least one remote syslog target is configured",
+          "status": "PASS"
+        },
+        {
+          "id": "SNMP-01",
+          "title": "SNMP is disabled or uses v3",
+          "status": "FAIL"
+        },
+        {
+          "id": "BACKUP-01",
+          "title": "Configuration backups are enabled",
+          "status": "FAIL"
+        }
+      ]
+    }
+  ]
+}
