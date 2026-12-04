@@ -18,6 +18,33 @@ On Windows, if you use the Python launcher, replace `python` with `py -3` in the
 
 The demo intentionally reports **5 findings across 3 devices and 15 checks**. See the [rendered Markdown report](examples/report.md), [JSON output](examples/report.json), and [sample inventory](examples/inventory.json).
 
+## 60-second demo: verify a logging change
+
+Run both commands from the repository root:
+
+```bash
+python -m netconfig_audit examples/inventory.json
+python -m netconfig_audit examples/inventory-after.json
+```
+
+The snapshots differ in one setting: the corrected snapshot adds a remote
+syslog target to the simulated FortiGate `branch-fw-01`.
+
+| Snapshot | `LOG-01` on `branch-fw-01` | Passed | Findings |
+| --- | --- | ---: | ---: |
+| [Before](examples/inventory.json) | FAIL | 10 | 5 |
+| [After](examples/inventory-after.json) | PASS | 11 | 4 |
+
+Both commands exit with code **1** because findings remain. The exercise
+shows how to confirm one targeted improvement without masking unrelated
+findings. No network equipment is contacted.
+
+## Automated tests
+
+[Python tests](.github/workflows/tests.yml) runs the offline unit suite on
+pushes and pull requests with Python 3.10 and 3.14. Run the same suite locally
+with `python -m unittest discover -s tests -v`.
+
 ## What it checks
 
 | Control | Baseline |
